@@ -4,6 +4,8 @@ This file lists the notable changes to monet in each release. The format follows
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-02
+
 ### Added
 
 - A native Codex plugin manifest and marketplace entry use the existing Monet skills directly. A shared host note translates Claude mechanics without copying or symlinking skills.

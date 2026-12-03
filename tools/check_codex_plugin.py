@@ -50,6 +50,8 @@ def main() -> int:
         skill_dirs = sorted(path.parent for path in (ROOT / "skills").glob("*/SKILL.md"))
         names = {path.name for path in skill_dirs}
         require("monet-router" in names, "monet-router skill is missing")
+        require((ROOT / "skills/monet-router/reference/host-compat.md").is_file(),
+                "monet-router host compatibility reference is missing")
         for skill_dir in skill_dirs:
             text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
             if skill_dir.name != "monet-router":

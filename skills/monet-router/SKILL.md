@@ -7,7 +7,7 @@ description: Use when the user asks to use Monet, asks what Monet can do, or des
 
 Route the request to one sibling skill. Read that skill's `SKILL.md` completely before acting, then follow it as the controlling workflow. Do not combine skills unless the selected workflow explicitly calls another one.
 
-Read `host-compat.md` first and apply the section for the current host.
+Read `reference/host-compat.md` first and apply the section for the current host.
 
 ## Route
 

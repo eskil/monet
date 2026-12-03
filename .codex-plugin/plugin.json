@@ -1,6 +1,6 @@
 {
   "name": "monet",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Engineering workflow skills that review changes, draft commits and pull requests, shape prose, visualize findings, and orchestrate larger plans.",
   "author": {
     "name": "Wayne WEN"
