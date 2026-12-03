@@ -1,6 +1,6 @@
 # Architecture
 
-This page shows how the monet plugin is wired: the skills, the monet agent, the `ste-lite` output style, the relay hook, the `userConfig` values, and the data dir. For the list of skills, see the [skill catalog in the README](../README.md).
+This page shows how the monet plugin is wired in Claude Code and Codex: the shared skills, the host-specific router and metadata, the relay hooks, configuration, and the data dir. The diagram shows the original Claude Code wiring. For the list of skills, see the [skill catalog in the README](../README.md).
 
 ```mermaid
 flowchart LR
@@ -33,11 +33,15 @@ A skill names its own files as `${CLAUDE_SKILL_DIR}/<path>`. `${CLAUDE_SKILL_DIR
 
 One skill calls another as `monet:<name>` through the Skill tool. For example, `pr` and `review-local` call `monet:paint` to draw their report. A skill never reads another skill's `SKILL.md` by path, because a raw read does not expand the placeholders in it.
 
+Codex loads that same `skills/` directory through `.codex-plugin/plugin.json`. Each skill reads the shared host compatibility note before its workflow. Codex invokes a sibling by loading its `SKILL.md`, while Claude Code keeps the Skill tool behavior above. There are no copied skill adapters or skill symlinks.
+
 ## The agent
 
 `agents/monet.md` runs as `monet:monet`. Start it with `claude --agent monet:monet`. It matches the request to a row of its routing table, and then it follows the numbered dispatch step for that skill. Each route names its skill as `monet:<name>`.
 
 The agent sets no `permissionMode`, because plugins ignore `permissionMode`.
+
+Codex uses the internal `monet-router` skill for the same broad plain-language entry. More specific skill descriptions still route directly to the matching workflow.
 
 ## The output style
 
@@ -46,6 +50,8 @@ The plugin ships one output style, `monet:ste-lite`. The file `output-styles/ste
 ## The hook
 
 The plugin ships one hook. `hooks/hooks.json` runs `hooks/handoff-relay.js` after each tool use, through the `hooks/run-node.sh` shim that finds `node`. The hook acts only in a project that has `.claude/handoff-relay.json`. When the context of the session reaches the threshold in that file, the hook tells the session to follow the procedure that the file names. `/monet:gang run` writes that file, so that its coordinator hands the run to a new background session. `/monet:source` writes that file in the folder of its Brain session and in `<run>/dev`, so that each session of a run relays itself.
+
+Codex loads `hooks/codex-hooks.json` instead. After compaction, it runs `hooks/codex-handoff-relay.js` and restores the repository-contained procedure named by `.codex/handoff-relay.json`. Missing or invalid opt-in files fail open. Codex requires the user to review and trust the plugin hook before it runs.
 
 ## userConfig
 
@@ -65,6 +71,8 @@ claude plugin install monet@monet --config data_dir=<path>
 ```
 
 An unset key stays as the literal placeholder text, even though `plugin.json` gives it a `default`. So each skill that uses a key falls back to the default itself. When the value is empty or still starts with `${user_config`, a skill uses no prefix for `branch_prefix`, and it uses `~/.config/monet` for `data_dir`. The defaults stay in `plugin.json` because `/plugin configure` shows them.
+
+Codex does not expand Claude `userConfig`. Its host compatibility note runs `tools/monet_config.py`, which validates the same two keys from `~/.config/monet/config.json` and returns their resolved values as JSON.
 
 ## The data dir
 

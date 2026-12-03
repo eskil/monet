@@ -12,6 +12,8 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Scaffold a new monet skill in a checkout of the monet repo and wire it in: the skill dir, a routing row and a dispatch line in the monet agent, and a clean `make check`. The skill is the slash entry point (`/monet:<name>`), so there is no separate wrapper file to write.

@@ -5,6 +5,8 @@ allowed-tools:
   - Skill
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Draft a PR title (Conventional Commits) and a PR body that **leads with what changed and how it works**, short on purpose. This skill owns the canonical PR-body template; other skills (e.g. `monet:ship`) delegate here instead of re-specifying it.

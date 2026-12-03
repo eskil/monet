@@ -1,0 +1,6 @@
+interface:
+  display_name: "Monet Think"
+  short_description: "Make a task more ambitious and grounded"
+  default_prompt: "Use $think to make this task more ambitious without widening its deliverables."
+policy:
+  allow_implicit_invocation: false

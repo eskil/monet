@@ -1,0 +1,6 @@
+interface:
+  display_name: "Monet Source"
+  short_description: "Run a long job with outside evaluators"
+  default_prompt: "Use $source to kick off this long research, design, or report job."
+policy:
+  allow_implicit_invocation: false

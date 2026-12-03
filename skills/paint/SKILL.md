@@ -10,6 +10,8 @@ allowed-tools:
   - Skill
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Turn the session's findings into **one self-contained, honest, theme-aware HTML page**. The structure and components are fixed; the visual *voice* is a **flavor** chosen to fit the content: engineering write-ups shouldn't look like product launches. Every number on the page comes from the session. Never invent data.

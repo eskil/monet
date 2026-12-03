@@ -13,6 +13,8 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Models get stronger every few weeks, but the asks we give them don't. This skill takes one task and asks for higher, deeper, or wider work, grounded in what this session can actually reach and checked by something other than the model. The method comes from Felix Rieseberg, [How to be more ambitious: A tutorial for humans with models](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) (13 October 2026).

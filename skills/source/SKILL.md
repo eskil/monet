@@ -22,6 +22,8 @@ allowed-tools:
   - SendMessage
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 # Source
 
 Run a long research, design, or report job from one kickoff to delivery, with an outside panel of evaluator personas that checks each version.

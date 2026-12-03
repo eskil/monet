@@ -9,6 +9,8 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Generate **one living `roadmap.html` per work stream** from data, not by hand-placing SVG. The page is

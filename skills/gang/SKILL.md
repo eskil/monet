@@ -21,6 +21,8 @@ allowed-tools:
   - SendMessage
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 # Gang
 
 Turn specs into a task graph, then run the graph with a fleet of agents until every task reaches `main`, each as its own small PR.

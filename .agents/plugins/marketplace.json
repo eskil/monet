@@ -1,0 +1,20 @@
+{
+  "name": "monet",
+  "interface": {
+    "displayName": "Monet"
+  },
+  "plugins": [
+    {
+      "name": "monet",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

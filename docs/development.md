@@ -38,6 +38,7 @@ The README's How it works figure is built, not drawn. `docs/assets/how-it-works.
 4. `unittest`: runs `tools/tests` and each `skills/*/tests` dir as its own suite. It fails at the end when any suite fails.
 5. `scan`: runs `python3 tools/scan.py`, which holds the portability, privacy, and prose scans.
 6. `lint`: runs `python3 tools/check_skills.py`, the skill lint.
+7. `codex`: runs `python3 tools/check_codex_plugin.py`, which checks the Codex manifest, marketplace, shared-skill wiring, and host metadata.
 
 `make check` needs only `make`, `git`, `python3`, and `claude`.
 
@@ -53,7 +54,7 @@ The claude CLI version is pinned in the workflow, so a CLI release cannot change
 
 ## A release
 
-1. Bump `version` in `.claude-plugin/plugin.json`. Do not add a version anywhere else.
+1. Bump `version` in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`. Keep the two values equal.
 2. Add a `CHANGELOG.md` entry for the new version. Move what `## [Unreleased]` holds into it, and date it the day you tag.
 3. Commit both changes and merge them to `main`.
 4. From a clean checkout of `main`, run `claude plugin tag --dry-run`. It checks that `plugin.json` and the marketplace entry agree, and prints the tag.

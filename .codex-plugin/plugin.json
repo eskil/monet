@@ -1,0 +1,43 @@
+{
+  "name": "monet",
+  "version": "0.7.1",
+  "description": "Engineering workflow skills that review changes, draft commits and pull requests, shape prose, visualize findings, and orchestrate larger plans.",
+  "author": {
+    "name": "Wayne WEN"
+  },
+  "homepage": "https://github.com/eskil/monet",
+  "repository": "https://github.com/eskil/monet",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agent",
+    "workflow",
+    "git",
+    "code-review",
+    "writing",
+    "visualization",
+    "orchestration"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "Monet",
+    "shortDescription": "Review, ship, explain, and orchestrate code",
+    "longDescription": "A shared set of engineering workflow skills for reviewing local changes and pull requests, drafting commits and PRs, explaining completed work, and coordinating larger implementation plans.",
+    "developerName": "Wayne WEN",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/eskil/monet",
+    "privacyPolicyURL": "https://github.com/eskil/monet/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/eskil/monet/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Review my local changes with Monet",
+      "Use Monet to ship this change",
+      "Show me what Monet can do"
+    ]
+  }
+}

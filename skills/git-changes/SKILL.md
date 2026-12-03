@@ -3,6 +3,8 @@ name: git-changes
 description: Use when drafting a commit or PR, or asked "what changed?". Produces a bounded digest (files, themes, risks, scope) of the current uncommitted changes, with untracked files listed separately. Also the canonical source of branch-policy state for the git skills.
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Preconditions
 
 This skill only applies inside a git repo.

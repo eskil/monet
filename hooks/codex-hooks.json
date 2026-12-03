@@ -1,0 +1,19 @@
+{
+  "description": "Restore an opted-in Monet coordinator after Codex compacts its context.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^compact$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/codex-handoff-relay.js\"",
+            "timeout": 10,
+            "statusMessage": "Restoring the Monet coordinator",
+            "additionalContextLimit": 1000
+          }
+        ]
+      }
+    ]
+  }
+}

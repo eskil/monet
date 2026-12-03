@@ -14,6 +14,8 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 # Visual design
 
 Design one visual thing with its owner, in rounds. Each round puts options on one page, by ID, each shown where it will live. The owner picks by eye. The pick is refined, checked in a real browser, and shipped on the owner's go.

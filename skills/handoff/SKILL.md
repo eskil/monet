@@ -6,6 +6,8 @@ allowed-tools:
   - Write
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 The user is out of context and starting a new session. Produce exactly two things in one pass:

@@ -20,7 +20,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import skillkit  # noqa: E402
 
 TEXT_FILES = ["reference/rules.md", "reference/relay.md", "reference/developer.md", "reference/evaluator.md",
-              "reference/reporter.md", "reference/kickoff.md", "reference/brain.md", "SKILL.md"]
+              "reference/reporter.md", "reference/kickoff.md", "reference/brain.md", "reference/codex.md",
+              "SKILL.md"]
 BUILD = ('go -C ${CLAUDE_PLUGIN_ROOT}/skills/source/cli build -ldflags "-X main.skillDir=${CLAUDE_PLUGIN_ROOT}/skills/source" '
          '-o <run>/bin/monet-source ./cmd/monet-source')
 ARGUMENT_HINT = "kickoff [<file>] [--slug <slug>] | resume [--slug <slug>] | status [--slug <slug>]"

@@ -3,6 +3,8 @@ name: cwd-context
 description: Use when a session or skill needs to know whether the current working directory is a git codebase or a non-git workspace (defaults to operation). Classifies it and emits a reusable session_context YAML block.
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## What to do
 
 You are running inside Claude Code with a current working directory (CWD).

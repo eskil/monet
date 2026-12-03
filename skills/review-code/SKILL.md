@@ -10,6 +10,8 @@ allowed-tools:
   - Write
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Sample a bounded set of source files, run available Go tooling, and check the code against three official convention sets. Report convention-backed findings in `reviews.md` -- never modify the reviewed code.

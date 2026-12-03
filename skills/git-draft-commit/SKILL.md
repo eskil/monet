@@ -5,6 +5,8 @@ allowed-tools:
   - Skill
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Voice
 
 The commit subject and body go out under the user's name, so they run through `monet:voice`. Before drafting, load it with the Skill tool: skill `monet:voice`, args `--no-ste`. Load it fresh rather than relying on what you remember of it, because holding a rule is not the same as applying it. Treat what it loads as the rules for the message you draft here, not as a request to edit earlier prose. Apply it to the subject line and every bullet.

@@ -8,6 +8,8 @@ allowed-tools:
   - Grep
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Show the monet command reference and the skill inventory. The static content comes from this skill's reference file. The inventory is computed live from the plugin dir, so it always matches what is installed.

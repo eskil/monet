@@ -181,19 +181,19 @@ class DevelopmentDoc(unittest.TestCase):
         raw = section(doc_text(), "release")
         body = flat(raw)
         for needle in ("`version`", "`.claude-plugin/plugin.json`", "`CHANGELOG.md`",
+                       "`.codex-plugin/plugin.json`", "Keep the two values equal",
                        "claude plugin tag --dry-run", "claude plugin tag --push",
                        "gh release create monet--v<version> --verify-tag",
-                       "`monet--v<version>`", "only after", "date it the day you tag",
-                       "Do not add a version anywhere else"):
+                       "`monet--v<version>`", "only after", "date it the day you tag"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, body)
         self.assertLess(body.find("--dry-run"), body.find("--push"))
         self.assertLess(body.find("--push"), body.find("gh release create"))
-        # The version bump names plugin.json and no other manifest.
+        # The version bump names both host manifests.
         bump = [line for line in raw.split("\n") if "Bump `version`" in line]
         self.assertEqual(len(bump), 1, bump)
         self.assertEqual(re.findall(r"[\w./-]+\.json", bump[0]),
-                         [".claude-plugin/plugin.json"])
+                         [".claude-plugin/plugin.json", ".codex-plugin/plugin.json"])
 
     def test_has_no_dotfiles_paths(self):
         self.assertEqual(skillkit.dotfiles_paths(doc_text()), [])

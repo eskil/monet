@@ -1,9 +1,9 @@
 ---
 name: web-operator
 description: >-
-  Use when the user wants their authenticated Chrome driven to read or operate
+  Use when the user wants their authenticated browser driven to read or operate
   Slack, Google Docs, dashboards, and other web UIs in dedicated tabs, through
-  Claude-in-Chrome. Visible by design: the user can watch every action.
+  the browser backend available in the current host. Visible by design: the user can watch every action.
   Requires explicit approval for remote edits, sends, submissions, and deletions.
   For visualizing findings as a page, use paint instead.
 argument-hint: "[target url or surface] [what to do]"
@@ -28,6 +28,8 @@ allowed-tools:
   - mcp__claude-in-chrome__browser_batch
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Parse the request
 
 Request: $ARGUMENTS
@@ -46,6 +48,9 @@ assume that reading this file installs an integration.
 - **Claude Code:** use the Claude-in-Chrome steps below and read
   `${CLAUDE_SKILL_DIR}/reference/safety.md`. Follow the host's
   browser-selection confirmation before using a browser.
+- **Codex:** read `${CLAUDE_SKILL_DIR}/reference/codex.md` and
+  `${CLAUDE_SKILL_DIR}/reference/safety.md`, then use the current host's
+  unified computer-use capability.
 - **No backend available:** report the missing integration and its setup
   instructions. Do not silently launch another profile or take over an open tab.
 

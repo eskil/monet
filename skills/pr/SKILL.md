@@ -12,6 +12,8 @@ allowed-tools:
   - Skill
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Review a published PR by fanning out domain-expert sub-agents over its diff, then hand back drafted comments. Nothing is posted to GitHub until the user says "post all". Step 9 then posts every comment as one `COMMENT` review, after re-checking the PR head and thread, and never approves or requests changes.

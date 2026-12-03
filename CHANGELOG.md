@@ -1,8 +1,14 @@
 # Changelog
 
-This file lists the notable changes to monet in each release. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). The version lives in `.claude-plugin/plugin.json` only.
+This file lists the notable changes to monet in each release. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). The version lives in both host manifests, and the values stay equal.
 
 ## [Unreleased]
+
+### Added
+
+- A native Codex plugin manifest and marketplace entry use the existing Monet skills directly. A shared host note translates Claude mechanics without copying or symlinking skills.
+- Codex metadata keeps `source` and `think` explicit-only, while provider notes adapt gang, source, and browser operation to Codex capabilities.
+- A validated Codex-local config reader replaces Claude `userConfig` expansion, and an opt-in hook restores long Monet runs after context compaction.
 
 ## [0.7.1] - 2026-11-09
 

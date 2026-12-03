@@ -93,9 +93,12 @@ class Readme(unittest.TestCase):
     def test_install_commands(self):
         body = section("Install")
         blocks = fences(body)
-        self.assertEqual(len(blocks), 1)
+        self.assertEqual(len(blocks), 2)
         self.assertEqual(blocks[0].splitlines(),
                          ["/plugin marketplace add initor/monet", "/plugin install monet@monet"])
+        self.assertEqual(blocks[1].splitlines(),
+                         ["codex plugin marketplace add eskil/monet --ref main",
+                          "codex plugin add monet@monet"])
         self.assertRegex(body, r"plugin support")
         self.assertRegex(body, r"gang\b.*Go, Node, (and )?`?gh`?")
 

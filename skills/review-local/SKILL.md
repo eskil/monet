@@ -12,6 +12,8 @@ allowed-tools:
   - Skill
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Catch issues in local changes before they reach a PR by reviewing the branch diff through several focused expert lenses in parallel, then reporting a deduplicated, severity-sorted set of findings.

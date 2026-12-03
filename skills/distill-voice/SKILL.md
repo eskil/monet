@@ -13,6 +13,8 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Take a source the user hands over, measure it, extract its moves with verbatim samples, and write

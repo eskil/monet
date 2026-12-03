@@ -1,6 +1,6 @@
 # monet
 
-monet is a Claude Code plugin for the work that starts once Claude has written the code: reviewing the change, then turning it into a commit and a pull request. After you install it, make a change and type `/monet:review-local` for a read-only review before you push. When the change is ready, `/monet:ship` drafts the commit and the PR, then commits, pushes, and opens the PR once you say yes.
+monet is a Claude Code and Codex plugin for the work that starts once the coding agent has written the code: reviewing the change, then turning it into a commit and a pull request. After you install it, ask Monet to review local changes before you push. When the change is ready, ask Monet to ship it, and it drafts the commit and PR before acting once you say yes.
 
 ## How it works
 
@@ -20,7 +20,14 @@ Run these two commands in Claude Code:
 /plugin install monet@monet
 ```
 
-You need a Claude Code version with plugin support. Some skills need extra tools, and their `SKILL.md` names them (for example, gang: Go, Node, and `gh`).
+Or install this Codex fork:
+
+```
+codex plugin marketplace add eskil/monet --ref main
+codex plugin add monet@monet
+```
+
+You need a host version with plugin support. Some skills need extra tools, and their `SKILL.md` names them (for example, gang: Go, Node, and `gh`). Codex asks you to review and trust Monet's optional compaction hook before it runs.
 
 ## First run
 
@@ -28,7 +35,7 @@ Start a new session in a repo after the install. Build a change with Claude, the
 
 - `/monet:review-local`: reviews your uncommitted or branch changes, and draws the findings as a page.
 - `/monet:ship`: drafts the commit and the PR, asks you once, and then commits, pushes, and opens the PR.
-- `/monet:help`: lists every monet command. To ask in plain words instead, start a session with `claude --agent monet:monet`, and it picks the skill.
+- `/monet:help`: lists every monet command. In Claude, plain language works through `claude --agent monet:monet`. In Codex, ask in plain language or invoke `$monet:help`.
 
 Beyond the loop:
 
@@ -44,7 +51,7 @@ Beyond the loop:
 
 ## Skills
 
-Type a skill as `/monet:<name>`, or ask in plain words and let Claude pick it. A skill shown as `monet:<name>` is not a slash command, and other skills load it.
+In Claude, type a skill as `/monet:<name>`. In Codex, invoke `$monet:<name>`. You can also ask in plain words and let the host pick it. A skill shown as `monet:<name>` is internal, and other skills load it.
 
 <!-- BEGIN GENERATED:skills -->
 
@@ -60,6 +67,7 @@ Type a skill as `/monet:<name>`, or ask in plain words and let Claude pick it. A
 | `/monet:handoff` | Use when the user is running out of context and needs to continue in a fresh session ("I'm at 80% context", "I have to start a new session", "draft me a prompt to pick up this work", "hand this off"). |
 | `/monet:help` | Use when the user asks what monet can do, which /monet commands exist, or how to invoke a monet skill ("monet help", "list monet commands"). |
 | `/monet:inflight` | Use when a coordinator session with agents and PRs running is asked "what's in flight", "show the in-flight table", "where are the ETAs", or "update the in-flight ledger". |
+| `/monet:monet-router` | Use when the user asks to use Monet, asks what Monet can do, or describes a Monet workflow without naming a more specific Monet skill. |
 | `/monet:new-skill` | Use when the user asks to create, scaffold, or add a new monet skill ("new monet skill", "scaffold a skill for X"). |
 | `/monet:paint` | Use when the user asks to visualize, "paint", or turn session research/analysis/data into a shareable self-contained HTML page, or wants a visual summary of findings. |
 | `/monet:pr` | Use when a GitHub PR URL is shared and the user asks to review a pull request or do a code review on it before merge. |
@@ -73,7 +81,7 @@ Type a skill as `/monet:<name>`, or ask in plain words and let Claude pick it. A
 | `/monet:think` | Use when the user types /monet:think to make a task more ambitious ("be more ambitious", "think higher, deeper or wider", "an out-of-the-box take on X"). |
 | `/monet:visual-design` | Use when designing something visual that the owner picks by eye, such as a logo or mark, a figure, the look of a page, or an HTML overview like a system architecture page, worked out over rounds of options. |
 | `/monet:voice` | Use when prose will go out under the user's name and must not read as generated (PR descriptions, review replies, commit bodies, design docs, Slack, peer feedback), or when asked whether a draft sounds like the user. |
-| `/monet:web-operator` | Use when the user wants their authenticated Chrome driven to read or operate Slack, Google Docs, dashboards, and other web UIs in dedicated tabs, through Claude-in-Chrome. |
+| `/monet:web-operator` | Use when the user wants their authenticated browser driven to read or operate Slack, Google Docs, dashboards, and other web UIs in dedicated tabs, through the browser backend available in the current host. |
 
 <!-- END GENERATED:skills -->
 
@@ -95,6 +103,12 @@ claude plugin install monet@monet --config data_dir=<path>
 ```
 
 An unset key stays as the literal placeholder text, even though `plugin.json` gives it a `default`. So each skill falls back to the default itself. It uses no prefix for `branch_prefix`, and it uses `~/.config/monet` for `data_dir`.
+
+Codex reads the same keys from `~/.config/monet/config.json`:
+
+```json
+{"branch_prefix": "me/", "data_dir": "~/monet-data"}
+```
 
 ## Update and uninstall
 

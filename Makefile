@@ -120,3 +120,10 @@ source:
 	else \
 	  echo "skip source: skills/source/cli not present"; \
 	fi
+
+# Validate the Codex manifest, marketplace, shared skills, and host metadata.
+check: codex
+.PHONY: codex
+codex:
+	@echo "==> codex: python3 tools/check_codex_plugin.py"
+	python3 tools/check_codex_plugin.py

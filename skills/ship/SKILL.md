@@ -10,6 +10,8 @@ allowed-tools:
   - Skill
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 One workflow: detect the git state, manage the branch, draft the commit and PR, show the drafts once, and on one explicit yes stage, commit, push, and open the PR end to end. Commit and PR drafting are delegated to `monet:git-draft-commit` and `monet:git-draft-pr` (the single sources of truth for those formats); this skill orchestrates and gates the writes.

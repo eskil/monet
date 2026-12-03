@@ -9,6 +9,8 @@ allowed-tools:
   - Write
 ---
 
+**Host compatibility.** In Codex, load the internal `monet-router` skill and read its `host-compat.md` reference before using this skill. This compatibility note changes host mechanics only. This skill's workflow and safety rules still control.
+
 ## Overview
 
 Show the in-flight items of a coordinator session as one table with ETAs, checked against live state. The ledger is a Markdown file that the coordinator keeps. With `update`, follow the rules that keep the ledger true.

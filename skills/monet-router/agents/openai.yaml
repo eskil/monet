@@ -1,0 +1,6 @@
+interface:
+  display_name: "Monet"
+  short_description: "Route engineering work to a Monet workflow"
+  default_prompt: "Use $monet-router to choose and run the right Monet workflow for my request."
+policy:
+  allow_implicit_invocation: true
